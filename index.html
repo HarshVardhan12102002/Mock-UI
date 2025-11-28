@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WealthVista | Premium Financial Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      
+      :root {
+        --bg-primary: #0A0F14;
+        --glass-bg: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --accent-teal: #36FFD2;
+        --accent-purple: #C3A3FF;
+        --text-primary: #FFFFFF;
+        --text-secondary: rgba(255, 255, 255, 0.7);
+      }
+      
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      
+      .glass-panel {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary {
+        background: linear-gradient(45deg, var(--accent-teal), var(--accent-purple));
+        color: var(--bg-primary);
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(54, 255, 210, 0.3);
+      }
+      
+      /* Login Page */
+      .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 2rem;
+      }
+      
+      .login-box {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+      
+      .logo {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        background: linear-gradient(45deg, var(--accent-teal), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      
+      .input-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+      
+      .input-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+      
+      .input-group input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+      
+      .input-group input:focus {
+        outline: none;
+        border-color: var(--accent-teal);
+        box-shadow: 0 0 0 2px rgba(54, 255, 210, 0.2);
+      }
+      
+      .forgot-password {
+        display: block;
+        color: var(--accent-teal);
+        text-decoration: none;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        text-align: right;
+        transition: all 0.2s ease;
+      }
+      
+      .forgot-password:hover {
+        text-decoration: underline;
+      }
+      
+      /* Dashboard Layout */
+      .dashboard {
+        display: flex;
+        min-height: 100vh;
+      }
+      
+      .sidebar {
+        width: 280px;
+        padding: 2rem 1rem;
+        border-right: 1px solid var(--glass-border);
+      }
+      
+      .nav-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        transition: all 0.2s ease;
+      }
+      
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--accent-teal);
+      }
+      
+      .nav-item i {
+        margin-right: 0.75rem;
+        width: 20px;
+        text-align: center;
+      }
+      
+      .main-content {
+        flex: 1;
+        padding: 2rem;
+        overflow-y: auto;
+      }
+      
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+      
+      .dashboard-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      
+      .company-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      
+      .company-card {
+        padding: 1.25rem;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .company-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+      
+      .company-name {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      
+      .company-price {
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      
+      .price-up {
+        color: #00E676;
+      }
+      
+      .price-down {
+        color: #FF5252;
+      }
+      
+      .market-movers {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      
+      .movers-card {
+        flex: 1;
+        padding: 1.5rem;
+      }
+      
+      .movers-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+      }
+      
+      .movers-title.up::before {
+        content: "↑";
+        color: #00E676;
+        margin-right: 0.5rem;
+      }
+      
+      .movers-title.down::before {
+        content: "↓";
+        color: #FF5252;
+        margin-right: 0.5rem;
+      }
+      
+      .stock-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      .stock-name {
+        color: var(--text-secondary);
+      }
+      
+      .stock-change {
+        font-weight: 600;
+      }
+      
+      .chart-container {
+        height: 400px;
+        padding: 2rem;
+        margin-top: 1rem;
+      }
+      
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      
+      .chart-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      
+      .chart-select {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        color: var(--text-primary);
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+      }
+      
+      .chart-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        border: 2px dashed var(--glass-border);
+        border-radius: 8px;
+        color: var(--text-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Login Screen -->
+    <div class="login-container">
+      <div class="login-box glass-panel">
+        <div class="logo">WealthVista</div>
+        <form id="loginForm">
+          <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username" required />
+          </div>
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required />
+            <a href="#" class="forgot-password">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard (initially hidden) -->
+    <div class="dashboard" style="display: none;">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div style="padding: 0 1rem 2rem;">
+          <div class="logo" style="font-size: 1.5rem; text-align: left; margin-bottom: 0;">WealthVista</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary);">Premium Portfolio Advisor</div>
+        </div>
+        
+        <nav>
+          <a href="#" class="nav-item" style="background: rgba(255, 255, 255, 0.1); color: var(--accent-teal);">
+            <i>📊</i> Dashboard
+          </a>
+          <a href="#" class="nav-item">
+            <i>📈</i> Portfolio
+          </a>
+          <a href="#" class="nav-item">
+            <i>📰</i> Market News
+          </a>
+          <a href="#" class="nav-item">
+            <i>📊</i> Analysis
+          </a>
+          <a href="#" class="nav-item">
+            <i>📉</i> Historical Data
+          </a>
+          <a href="#" class="nav-item">
+            <i>⚙️</i> Settings
+          </a>
+        </nav>
+        
+        <div style="position: absolute; bottom: 2rem; width: 240px; padding: 0 1rem;">
+          <button class="btn-primary" style="width: 100%;">Analyze Portfolio</button>
+        </div>
+      </div>
+      
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="dashboard-header">
+          <h1 class="dashboard-title">Market Overview</h1>
+          <div style="color: var(--text-secondary);">Last updated: Just now</div>
+        </div>
+        
+        <!-- Company Grid -->
+        <h2 style="margin-bottom: 1rem; font-weight: 500;">Watchlist</h2>
+        <div class="company-grid">
+          <div class="company-card glass-panel">
+            <div class="company-name">HDFC Bank</div>
+            <div class="company-price">₹1,645.50 <span class="price-up">+1.2%</span></div>
+          </div>
+          <div class="company-card glass-panel">
+            <div class="company-name">Reliance</div>
+            <div class="company-price">₹2,345.75 <span class="price-up">+0.8%</span></div>
+          </div>
+          <div class="company-card glass-panel">
+            <div class="company-name">TCS</div>
+            <div class="company-price">₹3,412.25 <span class="price-down">-0.5%</span></div>
+          </div>
+          <div class="company-card glass-panel">
+            <div class="company-name">Infosys</div>
+            <div class="company-price">₹1,523.40 <span class="price-up">+2.1%</span></div>
+          </div>
+          <div class="company-card glass-panel">
+            <div class="company-name">HUL</div>
+            <div class="company-price">₹2,156.80 <span class="price-down">-0.3%</span></div>
+          </div>
+          <div class="company-card glass-panel">
+            <div class="company-name">Bharti Airtel</div>
+            <div class="company-price">₹1,089.60 <span class="price-up">+1.7%</span></div>
+          </div>
+        </div>
+        
+        <!-- Market Movers -->
+        <div class="market-movers">
+          <div class="movers-card glass-panel">
+            <h3 class="movers-title up">Top Gainers</h3>
+            <div class="stock-item">
+              <span class="stock-name">Tata Motors</span>
+              <span class="stock-change" style="color: #00E676;">+5.2%</span>
+            </div>
+            <div class="stock-item">
+              <span class="stock-name">Adani Ports</span>
+              <span class="stock-change" style="color: #00E676;">+3.8%</span>
+            </div>
+            <div class="stock-item">
+              <span class="stock-name">SBI</span>
+              <span class="stock-change" style="color: #00E676;">+2.9%</span>
+            </div>
+          </div>
+          
+          <div class="movers-card glass-panel">
+            <h3 class="movers-title down">Top Losers</h3>
+            <div class="stock-item">
+              <span class="stock-name">Wipro</span>
+              <span class="stock-change" style="color: #FF5252;">-2.4%</span>
+            </div>
+            <div class="stock-item">
+              <span class="stock-name">ONGC</span>
+              <span class="stock-change" style="color: #FF5252;">-1.8%</span>
+            </div>
+            <div class="stock-item">
+              <span class="stock-name">NTPC</span>
+              <span class="stock-change" style="color: #FF5252;">-1.2%</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Market Trends Graph -->
+        <div class="glass-panel" style="padding: 0;">
+          <div class="chart-header" style="padding: 1.5rem 1.5rem 0;">
+            <h3 class="chart-title">Market Trends</h3>
+            <select class="chart-select">
+              <option>NIFTY 50</option>
+              <option>SENSEX</option>
+              <option>NIFTY BANK</option>
+              <option>NIFTY IT</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              Interactive chart will be displayed here
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Simple login form handler
+      document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        // In a real app, you would validate credentials here
+        document.querySelector('.login-container').style.display = 'none';
+        document.querySelector('.dashboard').style.display = 'flex';
+      });
+      
+      // Add hover effects to company cards
+      document.querySelectorAll('.company-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.borderColor = 'rgba(54, 255, 210, 0.3)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+        });
+      });
+    </script>
+  </body>
+</html>

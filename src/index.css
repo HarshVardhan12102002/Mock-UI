@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-primary text-text-primary font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass border border-glass-border backdrop-blur-sm;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-accent-teal to-accent-purple text-primary font-semibold py-2.5 px-6 rounded-full 
+           hover:shadow-glow hover:shadow-accent-teal/20 transition-all duration-300 flex items-center justify-center;
+  }
+  
+  .input-field {
+    @apply w-full bg-glass border border-glass-border rounded-xl px-4 py-3 text-text-primary 
+           placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-teal/50 
+           focus:border-transparent transition-all;
+  }
+  
+  .card {
+    @apply bg-glass border border-glass-border rounded-2xl p-5 transition-all;
+  }
+  
+  .card-hover {
+    @apply hover:shadow-glow hover:border-accent-teal/30;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-primary/20 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-glass rounded-full hover:bg-accent-teal/50 transition-colors;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Tooltip styles */
+.tooltip {
+  @apply invisible absolute;
+}
+
+.has-tooltip:hover .tooltip {
+  @apply visible z-50;
+}
+
+/* Custom checkbox */
+.checkbox-custom {
+  @apply w-5 h-5 rounded border-2 border-glass-border bg-glass 
+         focus:ring-2 focus:ring-accent-teal/50 focus:ring-offset-2 
+         focus:ring-offset-primary focus:outline-none 
+         checked:bg-accent-teal checked:border-accent-teal 
+         checked:hover:bg-accent-teal/90 checked:focus:bg-accent-teal 
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Custom radio */
+.radio-custom {
+  @apply w-5 h-5 border-2 border-glass-border bg-glass 
+         focus:ring-2 focus:ring-accent-teal/50 focus:ring-offset-2 
+         focus:ring-offset-primary focus:outline-none 
+         checked:bg-accent-teal checked:border-accent-teal 
+         checked:hover:bg-accent-teal/90 checked:focus:bg-accent-teal 
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Custom range slider */
+.range-slider {
+  @apply w-full h-2 bg-glass rounded-lg appearance-none cursor-pointer;
+}
+
+.range-slider::-webkit-slider-thumb {
+  @apply w-5 h-5 rounded-full bg-accent-teal border-2 border-white 
+         appearance-none cursor-pointer shadow-lg hover:scale-110 
+         transition-all duration-200;
+}
+
+.range-slider:focus {
+  @apply outline-none;
+}
+
+.range-slider:focus::-webkit-slider-thumb {
+  @apply ring-2 ring-offset-2 ring-accent-teal/50 ring-offset-primary;
+}
+
+/* Custom toggle switch */
+.toggle-checkbox:checked {
+  @apply right-0 border-accent-teal;
+  right: 0;
+  border-color: #36FFD2;
+}
+
+.toggle-checkbox:checked + .toggle-label {
+  @apply bg-accent-teal;
+}
